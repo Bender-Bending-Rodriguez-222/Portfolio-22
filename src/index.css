@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0A0A0A;
+  --color-surface: #141414;
+  --color-border: #2A2A2A;
+  --color-text: #EDEDED;
+  --color-text-2: #8A8A8A;
+  --color-text-3: #555555;
+  --color-accent: #FF5A1F;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: "Playwrite US Trad", cursive;
+}
+
+:root {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --border: #2A2A2A;
+  --text: #EDEDED;
+  --text-2: #8A8A8A;
+  --text-3: #555555;
+  --accent: #FF5A1F;
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0A0A0A;
+}
+
+/* Visible accessible focus outlines using --accent */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* HUD Mono utility */
+.hud-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inverted highlight box */
+.hud-invert {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  background-color: transparent;
+  color: inherit;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-invert:hover,
+.hud-invert[data-active="true"] {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+@layer components {
+  /* Decorative barcode strip rendered purely in CSS */
+  .barcode-strip {
+    display: inline-block;
+    height: 10px;
+    width: 34px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--text) 0px,
+      var(--text) 1px,
+      transparent 1px,
+      transparent 3px,
+      var(--text) 3px,
+      var(--text) 5px,
+      transparent 5px,
+      transparent 6px,
+      var(--text) 6px,
+      var(--text) 7px,
+      transparent 7px,
+      transparent 10px,
+      var(--text) 10px,
+      var(--text) 12px,
+      transparent 12px,
+      transparent 14px,
+      var(--text) 14px,
+      var(--text) 15px,
+      transparent 15px,
+      transparent 17px
+    );
+    opacity: 0.85;
+  }
+}
+
+/* Horizontal marquee track */
+@keyframes hero-marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-marquee-scroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Subtle pulsing status dot */
+@keyframes accent-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.status-dot-pulse {
+  animation: accent-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot-pulse {
+    animation: none;
+  }
+}
+
+/* Edge mask for giant marquee title */
+.marquee-edge-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.92) 24%,
+    #000000 50%,
+    rgba(0, 0, 0, 0.92) 76%,
+    rgba(0, 0, 0, 0.25) 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.92) 24%,
+    #000000 50%,
+    rgba(0, 0, 0, 0.92) 76%,
+    rgba(0, 0, 0, 0.25) 92%,
+    transparent 100%
+  );
+}
+
+/* Animated underline for primary orange email CTA */
+.email-cta-link {
+  position: relative;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.email-cta-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.email-cta-link:hover::after,
+.email-cta-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hide scrollbar on horizontal mobile slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
